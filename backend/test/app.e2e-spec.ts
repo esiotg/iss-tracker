@@ -23,6 +23,23 @@ describe('AppController (e2e)', () => {
       .expect('Hello World!');
   });
 
+  it('/iss/position (GET)', () => {
+    return request(app.getHttpServer())
+      .get('/iss/position')
+      .expect(200)
+      .expect(({ body }) => {
+        expect(body).toEqual(
+          expect.objectContaining({
+            latitude: expect.any(Number),
+            longitude: expect.any(Number),
+            altitude: expect.any(Number),
+            velocity: expect.any(Number),
+            timestamp: expect.any(Number),
+          }),
+        );
+      });
+  });
+
   afterEach(async () => {
     await app.close();
   });

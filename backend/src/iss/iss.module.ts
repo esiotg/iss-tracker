@@ -5,5 +5,6 @@ import { IssController } from './iss.controller.js';
 @Module({
   controllers: [IssController],
   providers: [IssService],
+  exports: [IssService],
 })
 export class IssModule {}
